@@ -1,0 +1,18 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: servicio-pedidos
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/pedidos_db}
+    username: ${SPRING_DATASOURCE_USERNAME:usuario}
+    password: ${SPRING_DATASOURCE_PASSWORD:clave123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+inventario:
+  url: ${INVENTARIO_URL:http://localhost:8081}
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html

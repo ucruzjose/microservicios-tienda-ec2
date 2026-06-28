@@ -1,0 +1,54 @@
+services:
+  postgres-inventario:
+    image: postgres:16
+    container_name: postgres-inventario
+    environment:
+      POSTGRES_DB: inventario_db
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: clave123
+    ports:
+      - "5433:5432"
+    volumes:
+      - datos_inventario:/var/lib/postgresql/data
+
+  postgres-pedidos:
+    image: postgres:16
+    container_name: postgres-pedidos
+    environment:
+      POSTGRES_DB: pedidos_db
+      POSTGRES_USER: usuario
+      POSTGRES_PASSWORD: clave123
+    ports:
+      - "5434:5432"
+    volumes:
+      - datos_pedidos:/var/lib/postgresql/data
+
+  servicio-inventario:
+    build: ./servicio-inventario
+    container_name: servicio-inventario
+    depends_on:
+      - postgres-inventario
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-inventario:5432/inventario_db
+      SPRING_DATASOURCE_USERNAME: usuario
+      SPRING_DATASOURCE_PASSWORD: clave123
+    ports:
+      - "8081:8081"
+
+  servicio-pedidos:
+    build: ./servicio-pedidos
+    container_name: servicio-pedidos
+    depends_on:
+      - postgres-pedidos
+      - servicio-inventario
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-pedidos:5432/pedidos_db
+      SPRING_DATASOURCE_USERNAME: usuario
+      SPRING_DATASOURCE_PASSWORD: clave123
+      INVENTARIO_URL: http://servicio-inventario:8081
+    ports:
+      - "8082:8082"
+
+volumes:
+  datos_inventario:
+  datos_pedidos:

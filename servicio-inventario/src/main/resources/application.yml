@@ -1,0 +1,16 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: servicio-inventario
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/inventario_db}
+    username: ${SPRING_DATASOURCE_USERNAME:usuario}
+    password: ${SPRING_DATASOURCE_PASSWORD:clave123}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
